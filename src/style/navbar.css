@@ -1,0 +1,215 @@
+.primary-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.primary-navigation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.02) 0%, 
+    rgba(147, 51, 234, 0.02) 100%);
+  pointer-events: none;
+}
+
+/* Navigation Container */
+.navigation-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Navigation Menu */
+.navigation-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 1rem 0;
+  list-style: none;
+}
+
+/* Navigation Item */
+.navigation-item {
+  position: relative;
+  margin: 0;
+}
+
+/* Navigation Link */
+.navigation-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.navigation-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(59, 130, 246, 0.1), 
+    transparent);
+  transition: left 0.6s ease;
+}
+
+.navigation-link:hover::before {
+  left: 100%;
+}
+
+/* Navigation Link Text */
+.navigation-link__text {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: #374151;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+/* Hover Effects */
+.navigation-link:hover .navigation-link__text {
+  color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.navigation-link:hover {
+  background: rgba(59, 130, 246, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -8px rgba(59, 130, 246, 0.3);
+}
+
+/* Active State */
+.navigation-link--active .navigation-link__text {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.navigation-link--active {
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 4px 15px -4px rgba(59, 130, 246, 0.25);
+}
+
+/* Active Indicator */
+.navigation-link__indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 -2px 8px rgba(59, 130, 246, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navigation-container {
+    padding: 0 1rem;
+  }
+  
+  .navigation-menu {
+    gap: 1rem;
+    padding: 0.75rem 0;
+  }
+  
+  .navigation-link {
+    padding: 0.5rem 1rem;
+  }
+  
+  .navigation-link__text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .navigation-menu {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .navigation-link {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .navigation-link__text {
+    font-size: 0.85rem;
+  }
+}
+
+/* Focus States for Accessibility */
+.navigation-link:focus {
+  outline: none;
+  ring: 2px solid #2563eb;
+  ring-offset: 2px;
+}
+
+.navigation-link:focus .navigation-link__text {
+  color: #2563eb;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .primary-navigation {
+    background: rgba(17, 24, 39, 0.95);
+    border-bottom-color: rgba(75, 85, 99, 0.5);
+  }
+  
+  .navigation-link__text {
+    color: #d1d5db;
+  }
+  
+  .navigation-link:hover .navigation-link__text,
+  .navigation-link--active .navigation-link__text {
+    color: #60a5fa;
+  }
+  
+  .navigation-link:hover {
+    background: rgba(59, 130, 246, 0.15);
+  }
+  
+  .navigation-link--active {
+    background: rgba(59, 130, 246, 0.2);
+  }
+  
+  .navigation-link__indicator {
+    background: linear-gradient(90deg, #60a5fa, #93c5fd);
+  }
+}
+
+/* Animation Enhancements */
+.navigation-link {
+  transform-origin: center;
+}
+
+.navigation-link:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
